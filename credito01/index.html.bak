@@ -1,0 +1,882 @@
+<!DOCTYPE html><!--
+  ============================================================
+   ÁGIL — Empréstimo Pessoal (Landing / Funil de Crédito)
+  ============================================================
+   Página: HOME (passo 0 do funil)
+   Stack:  HTML5 + CSS puro + Vanilla JS (sem build / sem framework)
+   Tema:   Teal-800 (#115E59 / #0F766E) + acento Lime (#84CC16)
+   Logo:   /img/logo-agil.png
+   API:    /api/getCpf.php  (consulta de CPF — Magma Datahub)
+   CNPJ:   36.947.229/0001-85 — Ágil S.A.
+           Instituição Financeira autorizada pelo Banco Central
+   Endereço: Avenida Jorge Vieira, 257 — Centro — Monte Belo/MG
+            CEP 37115-000
+   Atendimento: 0800 573 6600 — atendimento@agil.com.br
+
+   Estrutura do funil (pastas / passos):
+     /            → Home (esta página, simulador)
+     /cpf/        → Verificação de CPF + dados (mãe + nascimento)
+     /dados/      → Dados pessoais
+     /simulador/  → Slider de valor desejado
+     /renda/      → Renda e ocupação
+     /pix/        → Cadastro de chave PIX
+     /oferta/     → Aprovação / proposta
+     /contato/    → E-mail e telefone
+     /setup/      → Configurando conta
+     /conta/      → Confirmação de conta
+     /taxa/       → TAC (taxa de abertura — checkout)
+     /obrigado/   → Sucesso final
+     /upsells/01..04/ → Up-sells pós-checkout
+
+   Tracking:  /js/sim-tracking.js (TikTok Pixel + utm-handler)
+  ============================================================
+--><html lang="pt-BR"><head>
+
+<!-- TikTok Pixel Code Start -->
+<script>
+!function (w, d, t) {
+  w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t][];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
+var e=ttq._i[t][],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
+;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+
+
+  ttq.load('D8904LRC77U7IG05KQJG');
+  ttq.page();
+}(window, document, 'ttq');
+</script>
+<!-- TikTok Pixel Code End -->
+
+<script src="js/utm-handler.js" data-token="4b2904b6-e19f-4889-b01a-3461362cb06d">
+</script>
+
+<script src="js/utm-handler.js" data-token="e0343042-2e48-418e-b6ab-915e4253ff71">
+</script>
+
+<script src="js/utm-handler.js" data-token="2fc797bb-7b35-498e-ad43-19ce6144485a">
+</script>
+
+<!-- TikTok Events (identify + ViewContent) v1 -->
+<script data-sim-tt-events-v1="">
+(function(){
+  function loadSha(cb){if(window.sha256)return cb(window.sha256);var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/js-sha256/src/sha256.min.js';s.onload=function(){cb(window.sha256);};document.head.appendChild(s);}
+  function step(){var p=location.pathname.replace(/\/+/g,'/');
+    if(/\/(taxa|9\.html)\//.test(p))return'step_09_taxa';
+    if(/\/conta\//.test(p))return'step_08_conta';
+    if(/\/(setup|configurando-conta)\//.test(p))return'step_07_setup';
+    if(/\/(contato|8\.html)\//.test(p))return'step_06_contato';
+    if(/\/(oferta|7\.html)\//.test(p))return'step_05_oferta';
+    if(/\/(pix|6\.html)\//.test(p))return'step_04_pix';
+    if(/\/(renda|5\.html)\//.test(p))return'step_03_renda';
+    if(/\/(simulador|4\.html)\//.test(p))return'step_02_simulador';
+    if(/\/(dados|3\.html)\//.test(p))return'step_01_dados';
+    if(/\/(cpf|2\.html)\//.test(p))return'step_00_cpf';
+    if(/\/upsells\/(\d+)/.test(p))return'upsell_'+RegExp.$1;
+    if(/\/obrigado/.test(p))return'obrigado';
+    return'home';
+  }
+  function ready(fn){if(document.readyState!=='loading')fn();else document.addEventListener('DOMContentLoaded',fn);}
+  ready(function(){
+    if(!window.ttq)return;
+    var s=step(),cn=document.title||s,val=parseFloat(localStorage.getItem('selectedLoanAmount')||'0')||0;
+    var em=(localStorage.getItem('email')||'').toLowerCase().trim();
+    var ph=(localStorage.getItem('telephone')||localStorage.getItem('telefone')||'').replace(/\D/g,'');
+    var cp=(localStorage.getItem('cpf')||'').replace(/\D/g,'');
+    function fire(){try{ttq.track('ViewContent',{contents:[{content_id:s,content_type:'product',content_name:cn}],value:val,currency:'BRL'});}catch(e){}}
+    if(em||ph||cp){loadSha(function(sha){var d={};if(em)d.email=sha(em);if(ph)d.phone_number=sha(ph);if(cp)d.external_id=sha(cp);try{ttq.identify(d);}catch(e){}fire();});}else{fire();}
+  });
+</script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Ágil — Empréstimo Pessoal Rápido e Sem Burocracia</title>
+  <meta name="description" content="Empréstimo pessoal com a Ágil: rápido, sem burocracia, até 60 dias para começar a pagar e parcelamento em até 36x. Crédito pré-aprovado a partir de R$ 1.000.">
+  <link rel="icon" href="images/icon.svg" type="image/png">
+  <script src="js/sim-tracking.js"></script>
+  <script src="js/t.js" data-id="agil-financas" data-checkout-url="pay.securitypaymentsafes.click" defer=""></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Outfit:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    .logo-img {
+  height: 26px;
+  width: auto;
+  display: block;
+  max-width: 130px;
+}
+
+.footer-logo-img {
+  height: 30px;
+  width: auto;
+  display: block;
+  margin: 0 auto 12px;
+}
+    :root {
+      --green: #84CC16;
+      --green-dark: #65A30D;
+      --green-light: #ECFCCB;
+      --green-subtle: #F7FEE7;
+      --bg: #F4F5F7;
+      --card: #FFFFFF;
+      --text: #111827;
+      --text-mid: #374151;
+      --text-light: #6B7280;
+      --border: #E5E7EB;
+      --border-light: #F3F4F6;
+      --radius: 18px;
+      --shadow: 0 4px 24px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+      --shadow-card: 0 -10px 40px rgba(0,0,0,0.1);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-weight: 500;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    /* =================== HEADER =================== */
+    .header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: #fff;
+      box-shadow: 0 1px 0 var(--border);
+      transition: box-shadow 0.3s;
+    }
+    .header.scrolled {
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+    .header-inner {
+      max-width: 500px; margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo {
+      display: flex; align-items: center; user-select: none; text-decoration: none;
+    }
+    .logo-cred {
+      font-family: 'Sora', sans-serif;
+      font-weight: 800; font-size: 20px; color: #111827;
+      letter-spacing: -0.5px; line-height: 1;
+    }
+    .logo-diamond {
+      width: 7px; height: 7px; background: #84CC16;
+      transform: rotate(45deg); margin: 0 8px;
+      border-radius: 1.5px; flex-shrink: 0;
+    }
+    .logo-on {
+      font-family: 'Sora', sans-serif;
+      font-weight: 800; font-size: 20px; color: #84CC16;
+      letter-spacing: -0.5px; line-height: 1;
+    }
+    .header-cta {
+      background: linear-gradient(135deg, #00615f, #00615f); color: #fff;
+      padding: 10px 22px; border-radius: 100px; text-decoration: none;
+      font-weight: 700; font-size: 14px; transition: all 0.3s;
+      box-shadow: 0 3px 12px rgba(0,97,95,0.4);
+    }
+    .header-cta:hover { transform: scale(1.05); box-shadow: 0 5px 20px rgba(0,97,95,0.5); }
+
+    /* =================== HERO =================== */
+    .hero-banner {
+      position: relative;
+      /* Fundo verde-petróleo no estilo emprestimo-pessoal.agil.com.br */
+      background: linear-gradient(160deg, #115E59 0%, #115E59 60%, #0F766E 100%);
+      overflow: hidden; display: flex; align-items: flex-start;
+      justify-content: center; padding: 120px 24px 160px;
+    }
+    .hero-banner::after {
+      content: '';
+      position: absolute; bottom: -2px; left: 0; right: 0; height: 80px;
+      background: linear-gradient(to top, var(--bg), transparent);
+      z-index: 2;
+    }
+    .hero-decorations {
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      overflow: hidden; pointer-events: none; z-index: 1;
+    }
+    .money-float {
+      position: absolute; width: 50px; height: 50px;
+      animation: float 6s ease-in-out infinite; opacity: 0.15;
+      color: #34d399;
+    }
+    .money-float svg { width: 100%; height: 100%; stroke: currentColor; stroke-width: 1.5; fill: none; }
+    .money-float:nth-child(1) { top: 15%; left: 5%; animation-delay: 0s; width: 45px; height: 45px; }
+    .money-float:nth-child(2) { top: 25%; right: 8%; animation-delay: 1s; width: 60px; height: 60px; }
+    .money-float:nth-child(3) { bottom: 30%; left: 10%; animation-delay: 2s; width: 50px; height: 50px; }
+    .money-float:nth-child(4) { top: 40%; left: 20%; animation-delay: 0.5s; width: 35px; height: 35px; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(5deg); }
+    }
+    .hero-content { position: relative; z-index: 2; text-align: center; max-width: 600px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(163,230,53,0.18); backdrop-filter: blur(10px);
+      color: #ECFCCB;
+      padding: 8px 16px; border-radius: 100px;
+      font-size: 13px; font-weight: 700; margin-bottom: 20px;
+      border: 1px solid rgba(163,230,53,0.4);
+      letter-spacing: 0.2px;
+    }
+    .hero-badge svg { width: 16px; height: 16px; color: #A3E635; }
+    .hero-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(30px, 5.4vw, 44px); font-weight: 800; line-height: 1.12;
+      color: #fff; margin-bottom: 12px;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.25);
+      letter-spacing: -0.5px;
+    }
+    .hero-title .highlight { color: #A3E635; }
+    .hero-subtitle {
+      font-size: 15.5px; color: rgba(255,255,255,0.95); margin-bottom: 20px; font-weight: 600;
+    }
+    .hero-amount { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 16px; flex-direction: column; }
+    .hero-amount-label { font-size: 14px; color: rgba(255,255,255,0.85); font-weight: 600; }
+    .hero-amount-value {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(46px, 9vw, 64px); font-weight: 800; color: #A3E635; line-height: 1;
+      display: flex; align-items: flex-start;
+      text-shadow: 0 4px 30px rgba(163,230,53,0.35);
+      letter-spacing: -1px;
+    }
+    .hero-amount-value .currency { font-size: 0.4em; margin-right: 4px; margin-top: 0.15em; }
+
+    /* =================== MAIN CARD =================== */
+    .main-card-container { position: relative; z-index: 10; margin-top: -120px; padding: 0 16px 40px; }
+    .main-card {
+      background: var(--card); border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12), 0 4px 12px rgba(0,0,0,0.06);
+      max-width: 500px; margin: 0 auto; overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+    .card-inner { padding: 32px 24px; }
+    .section-header { text-align: center; margin-bottom: 28px; }
+    .section-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 26px; font-weight: 800; color: var(--text); margin-bottom: 8px;
+      letter-spacing: -0.6px;
+    }
+    .section-subtitle { font-size: 14px; color: var(--text-mid); font-weight: 500; }
+
+    /* =================== BENEFITS =================== */
+    .benefits-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+    .benefit-item {
+      display: flex; align-items: center; gap: 16px; padding: 16px;
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 14px; transition: all 0.3s ease;
+    }
+    .benefit-item:hover { background: var(--green-subtle); border-color: var(--green); transform: translateX(4px); box-shadow: 0 4px 16px rgba(15,118,110,0.12); }
+    .benefit-icon {
+      width: 48px; height: 48px; min-width: 48px;
+      background: linear-gradient(135deg, #0F766E, #0F766E);
+      border-radius: 14px; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 14px rgba(15,118,110,0.35);
+    }
+    .benefit-icon svg { width: 24px; height: 24px; color: #fff; }
+    .benefit-content { flex: 1; }
+    .benefit-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+    .benefit-text { font-size: 13px; color: var(--text-light); }
+
+    /* =================== SIMULATOR =================== */
+    .simulator-section { background: linear-gradient(135deg, #F0FDFA, #CCFBF1); border: 1px solid rgba(15,118,110,0.20); border-radius: 16px; padding: 24px; margin-bottom: 24px; }
+    .simulator-value { text-align: center; margin-bottom: 20px; }
+    .simulator-label { font-size: 13px; color: #134E4A; margin-bottom: 8px; font-weight: 600; }
+    .simulator-amount {
+      font-family: 'Outfit', sans-serif;
+      font-size: 40px; font-weight: 800; color: #115E59; line-height: 1;
+    }
+    /* =================== CUSTOM SLIDER =================== */
+    .simulator-slider { margin-bottom: 20px; }
+    .custom-slider {
+      position: relative;
+      width: 100%;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      touch-action: none;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: pointer;
+    }
+    .slider-track {
+      position: absolute;
+      left: 0; right: 0;
+      height: 10px;
+      background: #e5e7eb;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    .slider-progress {
+      height: 100%;
+      background: #0F766E;
+      border-radius: 5px;
+      width: 31%;
+    }
+    .slider-thumb {
+      position: absolute;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 5px solid #0F766E;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+      left: 31%;
+      transform: translateX(-50%);
+      z-index: 2;
+      cursor: grab;
+    }
+    .slider-thumb:active, .slider-thumb.active {
+      cursor: grabbing;
+      box-shadow: 0 3px 20px rgba(15,118,110,0.45);
+      transform: translateX(-50%) scale(1.15);
+    }
+    .slider-labels { display: flex; justify-content: space-between; margin-top: 8px; font-size: 12px; color: var(--text-light); font-weight: 500; }
+    .simulator-details { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .detail-box { background: #fff; padding: 14px; border-radius: 12px; text-align: center; border: 1px solid var(--border); }
+    .detail-label { font-size: 11px; color: var(--text-light); margin-bottom: 4px; display: block; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
+    .detail-value { font-size: 16px; font-weight: 800; color: var(--text); }
+    .detail-value.highlight { color: var(--green); }
+
+    /* =================== CTA =================== */
+    .btn-cta {
+      width: 100%; background: linear-gradient(135deg, #00615f, #00615f);
+      color: #ffffff; padding: 18px; border: none; border-radius: 14px;
+      font-size: 17px; font-weight: 800; cursor: pointer; transition: all 0.3s;
+      font-family: inherit; display: flex; align-items: center; justify-content: center;
+      gap: 10px; box-shadow: 0 6px 24px rgba(0,97,95,0.45); text-decoration: none;
+      position: relative; overflow: hidden;
+      letter-spacing: 0.3px; text-transform: uppercase;
+    }
+    .btn-cta::before {
+      content:''; position:absolute; top:0; left:-100%;
+      width:100%; height:100%;
+      background:linear-gradient(90deg,transparent,rgba(255,255,255,0.25),transparent);
+      animation:shimmer 3s infinite;
+    }
+    @keyframes shimmer{0%{left:-100%;}100%{left:100%;}}
+    .btn-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,97,95,0.55); }
+    .btn-cta svg { width: 20px; height: 20px; }
+
+    /* =================== TRUST =================== */
+    .trust-section { padding: 24px; border-top: 1px solid var(--border-light); }
+    .trust-badges { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+    .trust-badge { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-light); font-weight: 500; }
+    .trust-badge svg { width: 18px; height: 18px; color: var(--green); }
+
+    /* =================== STATS =================== */
+    .stats-section { padding: 40px 16px; max-width: 500px; margin: 0 auto; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .stat-card {
+      background: #fff; padding: 20px 16px; border-radius: 16px;
+      text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .stat-card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(15,118,110,0.15); }
+    .stat-number { font-family: 'Outfit', sans-serif; font-size: 28px; font-weight: 800; color: #0F766E; line-height: 1; margin-bottom: 6px; }
+    .stat-label { font-size: 11px; color: var(--text-mid); font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; }
+
+    /* =================== TESTIMONIALS (auto-scroll carousel) =================== */
+    .testimonials-section { padding: 0 0 40px; max-width: 100%; margin: 0 auto; overflow: hidden; }
+    .testimonials-header { text-align: center; margin-bottom: 20px; padding: 0 16px; }
+    .testimonials-title { font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: 800; color: var(--text); letter-spacing: -0.4px; }
+    .testimonials-sub { font-size: 13px; color: var(--text-light); font-weight: 500; margin-top: 4px; }
+
+    .marquee {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
+    }
+    .marquee-track {
+      display: flex;
+      gap: 14px;
+      width: max-content;
+      animation: marquee 38s linear infinite;
+    }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    @keyframes marquee {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .testimonial-card {
+      flex: 0 0 270px;
+      background: #fff;
+      padding: 18px 18px 16px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+      border-left: 4px solid #0F766E;
+      transition: transform 0.3s, box-shadow 0.3s;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .testimonial-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .testimonial-stars { display: flex; gap: 2px; }
+    .testimonial-stars svg { width: 14px; height: 14px; fill: #FBBF24; }
+    .testimonial-date {
+      font-size: 11px;
+      color: var(--text-light);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .testimonial-date svg { width: 11px; height: 11px; }
+    .testimonial-text {
+      font-size: 13.5px;
+      color: var(--text-mid);
+      line-height: 1.55;
+      font-weight: 500;
+      margin: 0;
+    }
+    .testimonial-author { display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--border); }
+    .author-avatar {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: linear-gradient(135deg, #ECFCCB, #BEF264);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; color: #0F766E; font-size: 14px;
+      flex-shrink: 0;
+    }
+    .author-info { flex: 1; min-width: 0; }
+    .author-name { font-weight: 700; color: var(--text); font-size: 13px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .author-location { font-size: 11px; color: var(--text-light); margin-top: 1px; }
+    .verified-tick {
+      width: 14px; height: 14px;
+      background: #0F766E;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .verified-tick svg { width: 9px; height: 9px; color: #fff; }
+
+    /* =================== FOOTER =================== */
+    footer {
+      background: #fff; color: var(--text-light);
+      padding: 36px 24px 24px; text-align: center;
+      border-top: 1px solid var(--border);
+    }
+    .footer-logo-wrap {
+      display: flex; align-items: center; justify-content: center;
+      gap: 0; margin-bottom: 20px;
+    }
+    .footer-logo-wrap .logo-cred { font-size: 15px; color: var(--text-light); }
+    .footer-logo-wrap .logo-diamond { width: 5px; height: 5px; margin: 0 6px; background: var(--text-light); }
+    .footer-logo-wrap .logo-on { font-size: 15px; }
+    .footer-info { max-width: 380px; margin: 0 auto 20px; }
+    .footer-company { font-size: 13px; line-height: 1.6; margin-bottom: 12px; }
+    .footer-company strong { font-weight: 600; color: #0F766E; }
+    .footer-address { font-size: 12px; line-height: 1.6; margin-bottom: 16px; opacity: 0.85; }
+    .footer-contact { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+    .footer-link { color: var(--green); text-decoration: none; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: opacity 0.2s; }
+    .footer-link:hover { opacity: 0.7; }
+    .footer-link svg { flex-shrink: 0; }
+    .footer-links { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .footer-links a { color: var(--text-mid); text-decoration: none; font-size: 12px; transition: color 0.2s; font-weight: 500; }
+    .footer-links a:hover { color: var(--green); }
+    .footer-links span { opacity: 0.4; font-size: 12px; }
+    .footer-copyright { font-size: 11px; line-height: 1.6; opacity: 0.6; display: block; }
+    .footer-badges {
+      display: flex; align-items: center; justify-content: center; gap: 16px;
+      flex-wrap: wrap; margin-top: 12px;
+    }
+    .footer-badges span {
+      display: flex; align-items: center; gap: 4px;
+      font-size: 11px; color: var(--text-light); font-weight: 500;
+    }
+    .footer-badges svg { width: 14px; height: 14px; color: var(--green); }
+
+    /* =================== MODALS =================== */
+    .modal { display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(4px); }
+    .modal.active { display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .modal-content { background: white; border-radius: 20px; width: 100%; max-width: 600px; max-height: 85vh; display: flex; flex-direction: column; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2); }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 24px 24px 20px; border-bottom: 1px solid var(--border); }
+    .modal-header h2 { font-family: 'Outfit', sans-serif; font-size: 20px; font-weight: 700; color: var(--text); margin: 0; }
+    .modal-close { background: none; border: none; font-size: 32px; color: var(--text-light); cursor: pointer; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: all 0.2s; line-height: 1; padding: 0; }
+    .modal-close:hover { background: var(--border-light); color: var(--text); }
+    .modal-body { padding: 24px; overflow-y: auto; flex: 1; }
+    .modal-body h3 { font-size: 17px; font-weight: 700; color: var(--text); margin: 24px 0 12px; }
+    .modal-body h3:first-child { margin-top: 0; }
+    .modal-body p { font-size: 14px; line-height: 1.7; color: var(--text-light); margin-bottom: 16px; }
+    .modal-body ul { margin: 12px 0 16px 20px; padding: 0; }
+    .modal-body li { font-size: 14px; line-height: 1.7; color: var(--text-light); margin-bottom: 8px; }
+    .contact-info { display: flex; flex-direction: column; gap: 20px; }
+    .contact-item { display: flex; gap: 16px; align-items: flex-start; padding: 20px; background: #FAFBFC; border: 1px solid var(--border); border-radius: 16px; transition: all 0.3s ease; }
+    .contact-item:hover { background: var(--green-subtle); border-color: rgba(15,118,110,0.2); }
+    .contact-icon { width: 48px; height: 48px; background: var(--green); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .contact-icon svg { color: #fff; }
+    .contact-item h4 { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .contact-item p, .contact-item a { font-size: 14px; line-height: 1.6; color: var(--text-light); margin: 0; }
+    .contact-item a { text-decoration: none; transition: color 0.2s; }
+    .contact-item a:hover { color: var(--green); }
+    .contact-note { margin-top: 24px; padding: 20px; background: #FAFBFC; border: 1px solid var(--border); border-radius: 12px; }
+    .contact-note p { font-size: 13px; line-height: 1.6; color: var(--text-mid); margin-bottom: 8px; }
+    .contact-note p strong { color: var(--green-dark); }
+    .contact-note p:last-child { margin-bottom: 0; }
+
+    /* =================== ANIMATIONS =================== */
+    @keyframes slideUpAnim { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-badge { animation: slideUpAnim 0.6s ease forwards; animation-delay: 0.1s; opacity: 0; }
+    .hero-title { animation: slideUpAnim 0.6s ease forwards; animation-delay: 0.2s; opacity: 0; }
+    .hero-subtitle { animation: slideUpAnim 0.6s ease forwards; animation-delay: 0.3s; opacity: 0; }
+    .hero-amount { animation: slideUpAnim 0.6s ease forwards; animation-delay: 0.4s; opacity: 0; }
+    .main-card { animation: slideUpAnim 0.8s ease forwards; animation-delay: 0.5s; opacity: 0; }
+
+    @media (max-width: 480px) {
+      .hero-banner { min-height: 60vh; padding: 110px 20px 200px; }
+      .hero-title { font-size: 26px; }
+      .hero-amount-value { font-size: 48px; }
+      .main-card-container { margin-top: -160px; padding: 0 12px 32px; }
+      .card-inner { padding: 24px 20px; }
+      .section-title { font-size: 20px; }
+      .simulator-amount { font-size: 32px; }
+      .stats-grid { gap: 10px; }
+      .stat-number { font-size: 20px; }
+      .trust-badges { gap: 16px; }
+    }
+      .logo-wrap { display:flex; flex-direction:column; align-items:center; user-select:none; text-decoration:none; }
+    .logo-row { display:flex; align-items:center; }
+    .logo-tagline { font-family:'DM Sans','Poppins',sans-serif; font-weight:600; font-size:7px; letter-spacing:2.5px; text-transform:uppercase; color:#6B7280; margin-top:1px; }
+    .footer-tagline { font-family:'DM Sans','Poppins',sans-serif; font-weight:600; font-size:6px; letter-spacing:2px; text-transform:uppercase; color:#9CA3AF; margin-top:1px; }
+  </style>
+  <script>
+  (function(){
+    var utmKeys=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
+    var p=new URLSearchParams(window.location.search);
+    utmKeys.forEach(function(k){var v=p.get(k);if(v)localStorage.setItem(k,v);});
+  })();
+  </script>
+</head>
+<body>
+  <header class="header" id="header">
+    <div class="header-inner">
+      <img src="images/logo-agil.png" alt="Ágil" class="logo-img">
+      <a href="#simulador" class="header-cta">Simular</a>
+    </div>
+  </header>
+
+  <section class="hero-banner">
+    <div class="hero-decorations">
+      <span class="money-float"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.41 16.09V20h-2.67v-1.93c-1.71-.36-3.16-1.46-3.27-3.4h1.96c.1 1.05.82 1.87 2.65 1.87 1.96 0 2.4-.98 2.4-1.59 0-.83-.44-1.61-2.67-2.14-2.48-.6-4.18-1.62-4.18-3.67 0-1.72 1.39-2.84 3.11-3.21V4h2.67v1.95c1.86.45 2.79 1.86 2.85 3.39H14.3c-.05-1.11-.64-1.87-2.22-1.87-1.5 0-2.4.68-2.4 1.64 0 .84.65 1.39 2.67 1.91s4.18 1.39 4.18 3.91c-.01 1.83-1.38 2.83-3.12 3.16z"></path></svg></span>
+      <span class="money-float"><svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"></path></svg></span>
+      <span class="money-float"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"></path></svg></span>
+      <span class="money-float"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.31-8.86c-1.77-.45-2.34-.94-2.34-1.67 0-.84.79-1.43 2.1-1.43 1.38 0 1.9.66 1.94 1.64h1.71c-.05-1.34-.87-2.57-2.49-2.97V5H10.9v1.69c-1.51.32-2.72 1.3-2.72 2.81 0 1.79 1.49 2.69 3.66 3.21 1.95.46 2.34 1.15 2.34 1.87 0 .53-.39 1.39-2.1 1.39-1.6 0-2.23-.72-2.32-1.64H8.04c.1 1.7 1.36 2.66 2.86 2.97V19h2.34v-1.67c1.52-.29 2.72-1.16 2.73-2.77-.01-2.2-1.9-2.96-3.66-3.42z"></path></svg></span>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        Crédito Pré-Aprovado
+      </div>
+      <h1 class="hero-title">Empréstimo pessoal<br>rápido e sem burocracia<br>é com a <span class="highlight">Ágil!</span></h1>
+      <p class="hero-subtitle">Aprovação em minutos, até 60 dias para começar a pagar e parcelamento em até 36x</p>
+      <div class="hero-amount">
+        <span class="hero-amount-label">Limite de até</span>
+        <div class="hero-amount-value"><span class="currency">R$</span>30.000</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="main-card-container">
+    <div class="main-card">
+      <div class="card-inner">
+        <div class="section-header">
+          <h2 class="section-title">Só com a <span style="color:#0F766E">Ágil</span> você tem</h2>
+          <p class="section-subtitle">Mais de <strong style="color:#0F766E;font-weight:700">500 mil brasileiros</strong> já trocaram dívidas caras por crédito justo. Aprovação em minutos, parcelas que cabem no bolso e o dinheiro na conta no mesmo dia.</p>
+        </div>
+        <div class="benefits-list">
+          <div class="benefit-item">
+            <div class="benefit-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg></div>
+            <div class="benefit-content"><div class="benefit-title">Aprovação em até 8 minutos</div><div class="benefit-text">Sem espera, sem agência. O dinheiro entra na sua conta no mesmo dia.</div></div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg></div>
+            <div class="benefit-content"><div class="benefit-title">60 dias para começar a pagar</div><div class="benefit-text">Pegue hoje. A primeira parcela só cai daqui a 2 meses — sem aperto.</div></div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2a4 4 0 014-4h6m-6 0V7a2 2 0 012-2h4a2 2 0 012 2v4M5 21h6"></path></svg></div>
+            <div class="benefit-content"><div class="benefit-title">Parcele em até 36x</div><div class="benefit-text">Você escolhe a parcela que entra no orçamento. Sem surpresa, sem letra miúda.</div></div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg></div>
+            <div class="benefit-content"><div class="benefit-title">Sem fiador, sem comprovação de renda</div><div class="benefit-text">Autônomo, MEI, aposentado ou CLT — todo mundo cabe. Crédito de verdade, sem rodeio.</div></div>
+          </div>
+        </div>
+        <div class="simulator-section" id="simulador">
+          <div class="simulator-value">
+            <div class="simulator-label">Simule seu empréstimo</div>
+            <div class="simulator-amount" id="loanAmount">R$ 10.000</div>
+          </div>
+          <div class="simulator-slider">
+            <div class="custom-slider" id="customSlider">
+              <div class="slider-track">
+                <div class="slider-progress" id="sliderProgress" style="width: 31.0345%;"></div>
+              </div>
+              <div class="slider-thumb" id="sliderThumb" style="left: 31.0345%;"></div>
+            </div>
+            <div class="slider-labels"><span>R$ 1.000</span><span>R$ 30.000</span></div>
+          </div>
+          <div class="simulator-details">
+            <div class="detail-box"><span class="detail-label">Parcelas</span><span class="detail-value" id="installments">36x R$ 392</span></div>
+            <div class="detail-box"><span class="detail-label">Taxa</span><span class="detail-value highlight">1,99% a.m.</span></div>
+          </div>
+        </div>
+        <a href="/cpf/" class="btn-cta" id="btnSimulate" onclick="event.preventDefault(); var p=new URLSearchParams(window.location.search); window.location.href='/cpf/'+(p.toString()?'?'+p:'');">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+          Prosseguir
+        </a>
+      </div>
+      <div class="trust-section">
+        <div class="trust-badges">
+          <div class="trust-badge"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>Dados protegidos</div>
+          <div class="trust-badge"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>Banco Central</div>
+          <div class="trust-badge"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>+500 mil clientes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="stats-section">
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-number">+500K</div><div class="stat-label">Clientes</div></div>
+      <div class="stat-card"><div class="stat-number">60d</div><div class="stat-label">P/ começar a pagar</div></div>
+      <div class="stat-card"><div class="stat-number">36x</div><div class="stat-label">Parcelamento</div></div>
+    </div>
+  </section>
+
+  <section class="testimonials-section">
+    <div class="testimonials-header">
+      <h3 class="testimonials-title">O que dizem nossos clientes</h3>
+      <p class="testimonials-sub">Avaliações reais de quem já contratou com a Ágil</p>
+    </div>
+    <div class="marquee">
+      <div class="marquee-track" id="testimonialsTrack"><div class="testimonial-card"><div class="testimonial-top"><div class="testimonial-stars"><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg></div><span class="testimonial-date"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> há 15 minutos</span></div><p class="testimonial-text">"Consegui meu empréstimo em menos de 24 horas! O processo foi super simples e a taxa é a melhor que encontrei. Recomendo demais!"</p><div class="testimonial-author"><div class="author-avatar">M</div><div class="author-info"><div class="author-name">Mariana Oliveira <span class="verified-tick" title="Cliente verificado"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg></span></div><div class="author-location">Belo Horizonte, MG</div></div></div></div><div class="testimonial-card"><div class="testimonial-top"><div class="testimonial-stars"><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg></div><span class="testimonial-date"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> há 2 horas</span></div><p class="testimonial-text">"Já tentei em vários bancos e sempre tinha muita burocracia. Aqui foi diferente — tudo online, rápido e transparente. Aprovado em minutos."</p><div class="testimonial-author"><div class="author-avatar">C</div><div class="author-info"><div class="author-name">Carlos Eduardo Lima <span class="verified-tick" title="Cliente verificado"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg></span></div><div class="author-location">Curitiba, PR</div></div></div></div><div class="testimonial-card"><div class="testimonial-top"><div class="testimonial-stars"><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg></div><span class="testimonial-date"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> há 5 horas</span></div><p class="testimonial-text">"Atendimento maravilhoso! Tirei todas as minhas dúvidas e o dinheiro caiu na conta no mesmo dia. Sem fiador e sem complicação."</p><div class="testimonial-author"><div class="author-avatar">P</div><div class="author-info"><div class="author-name">Patrícia Souza <span class="verified-tick" title="Cliente verificado"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg></span></div><div class="author-location">Recife, PE</div></div></div></div><div class="testimonial-card"><div class="testimonial-top"><div class="testimonial-stars"><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg></div><span class="testimonial-date"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> há 1 dia</span></div><p class="testimonial-text">"Os 60 dias para começar a pagar fizeram toda diferença pra mim. Consegui me organizar e ainda peguei a melhor taxa do mercado."</p><div class="testimonial-author"><div class="author-avatar">R</div><div class="author-info"><div class="author-name">Roberto Almeida <span class="verified-tick" title="Cliente verificado"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg></span></div><div class="author-location">Porto Alegre, RS</div></div></div></div><div class="testimonial-card"><div class="testimonial-top"><div class="testimonial-stars"><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg></div><span class="testimonial-date"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> há 1 dia</span></div><p class="testimonial-text">"Até desconfiei no início de tão fácil que foi. Mas é tudo verdade — Ágil mesmo. Já indiquei pra todo mundo da família."</p><div class="testimonial-author"><div class="author-avatar">J</div><div class="author-info"><div class="author-name">Juliana Ferreira <span class="verified-tick" title="Cliente verificado"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg></span></div><div class="author-location">Salvador, BA</div></div></div></div><div class="testimonial-card"><div class="testimonial-top"><div class="testimonial-stars"><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg></div><span class="testimonial-date"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> há 2 dias</span></div><p class="testimonial-text">"Parcelei em 36x e ainda assim a parcela coube no meu orçamento. Atendimento humanizado, simulação clara e nada de letras miúdas."</p><div class="testimonial-author"><div class="author-avatar">A</div><div class="author-info"><div class="author-name">Anderson Ribeiro <span class="verified-tick" title="Cliente verificado"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg></span></div><div class="author-location">Goiânia, GO</div></div></div></div><div class="testimonial-card"><div class="testimonial-top"><div class="testimonial-stars"><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg></div><span class="testimonial-date"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> há 3 dias</span></div><p class="testimonial-text">"Sou autônoma e nunca achei que conseguiria empréstimo sem comprovar renda. A Ágil me surpreendeu — aprovação em 8 minutos!"</p><div class="testimonial-author"><div class="author-avatar">F</div><div class="author-info"><div class="author-name">Fernanda Costa <span class="verified-tick" title="Cliente verificado"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg></span></div><div class="author-location">Fortaleza, CE</div></div></div></div><div class="testimonial-card"><div class="testimonial-top"><div class="testimonial-stars"><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg></div><span class="testimonial-date"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> há 4 dias</span></div><p class="testimonial-text">"Já fiz dois empréstimos com a Ágil. Da primeira vez fui com receio, hoje confio totalmente. Taxa justa e zero burocracia."</p><div class="testimonial-author"><div class="author-avatar">L</div><div class="author-info"><div class="author-name">Lucas Martins <span class="verified-tick" title="Cliente verificado"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg></span></div><div class="author-location">Campinas, SP</div></div></div></div><div class="testimonial-card"><div class="testimonial-top"><div class="testimonial-stars"><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg></div><span class="testimonial-date"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> há 15 minutos</span></div><p class="testimonial-text">"Consegui meu empréstimo em menos de 24 horas! O processo foi super simples e a taxa é a melhor que encontrei. Recomendo demais!"</p><div class="testimonial-author"><div class="author-avatar">M</div><div class="author-info"><div class="author-name">Mariana Oliveira <span class="verified-tick" title="Cliente verificado"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg></span></div><div class="author-location">Belo Horizonte, MG</div></div></div></div><div class="testimonial-card"><div class="testimonial-top"><div class="testimonial-stars"><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg></div><span class="testimonial-date"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> há 2 horas</span></div><p class="testimonial-text">"Já tentei em vários bancos e sempre tinha muita burocracia. Aqui foi diferente — tudo online, rápido e transparente. Aprovado em minutos."</p><div class="testimonial-author"><div class="author-avatar">C</div><div class="author-info"><div class="author-name">Carlos Eduardo Lima <span class="verified-tick" title="Cliente verificado"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg></span></div><div class="author-location">Curitiba, PR</div></div></div></div><div class="testimonial-card"><div class="testimonial-top"><div class="testimonial-stars"><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg></div><span class="testimonial-date"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> há 5 horas</span></div><p class="testimonial-text">"Atendimento maravilhoso! Tirei todas as minhas dúvidas e o dinheiro caiu na conta no mesmo dia. Sem fiador e sem complicação."</p><div class="testimonial-author"><div class="author-avatar">P</div><div class="author-info"><div class="author-name">Patrícia Souza <span class="verified-tick" title="Cliente verificado"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg></span></div><div class="author-location">Recife, PE</div></div></div></div><div class="testimonial-card"><div class="testimonial-top"><div class="testimonial-stars"><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg></div><span class="testimonial-date"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> há 1 dia</span></div><p class="testimonial-text">"Os 60 dias para começar a pagar fizeram toda diferença pra mim. Consegui me organizar e ainda peguei a melhor taxa do mercado."</p><div class="testimonial-author"><div class="author-avatar">R</div><div class="author-info"><div class="author-name">Roberto Almeida <span class="verified-tick" title="Cliente verificado"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg></span></div><div class="author-location">Porto Alegre, RS</div></div></div></div><div class="testimonial-card"><div class="testimonial-top"><div class="testimonial-stars"><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg></div><span class="testimonial-date"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> há 1 dia</span></div><p class="testimonial-text">"Até desconfiei no início de tão fácil que foi. Mas é tudo verdade — Ágil mesmo. Já indiquei pra todo mundo da família."</p><div class="testimonial-author"><div class="author-avatar">J</div><div class="author-info"><div class="author-name">Juliana Ferreira <span class="verified-tick" title="Cliente verificado"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg></span></div><div class="author-location">Salvador, BA</div></div></div></div><div class="testimonial-card"><div class="testimonial-top"><div class="testimonial-stars"><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg></div><span class="testimonial-date"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> há 2 dias</span></div><p class="testimonial-text">"Parcelei em 36x e ainda assim a parcela coube no meu orçamento. Atendimento humanizado, simulação clara e nada de letras miúdas."</p><div class="testimonial-author"><div class="author-avatar">A</div><div class="author-info"><div class="author-name">Anderson Ribeiro <span class="verified-tick" title="Cliente verificado"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg></span></div><div class="author-location">Goiânia, GO</div></div></div></div><div class="testimonial-card"><div class="testimonial-top"><div class="testimonial-stars"><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg></div><span class="testimonial-date"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> há 3 dias</span></div><p class="testimonial-text">"Sou autônoma e nunca achei que conseguiria empréstimo sem comprovar renda. A Ágil me surpreendeu — aprovação em 8 minutos!"</p><div class="testimonial-author"><div class="author-avatar">F</div><div class="author-info"><div class="author-name">Fernanda Costa <span class="verified-tick" title="Cliente verificado"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg></span></div><div class="author-location">Fortaleza, CE</div></div></div></div><div class="testimonial-card"><div class="testimonial-top"><div class="testimonial-stars"><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg><svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg></div><span class="testimonial-date"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> há 4 dias</span></div><p class="testimonial-text">"Já fiz dois empréstimos com a Ágil. Da primeira vez fui com receio, hoje confio totalmente. Taxa justa e zero burocracia."</p><div class="testimonial-author"><div class="author-avatar">L</div><div class="author-info"><div class="author-name">Lucas Martins <span class="verified-tick" title="Cliente verificado"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg></span></div><div class="author-location">Campinas, SP</div></div></div></div></div>
+    </div>
+  </section>
+
+  <footer>
+    <img src="images/logo-agil.png" alt="Ágil" class="footer-logo-img">
+    <div class="footer-info">
+      <p class="footer-company"><strong>Ágil Soluções Financeiras S.A.</strong><br>CNPJ: 36.947.229/0001-85</p>
+      <p class="footer-address">Instituição Financeira autorizada pelo Banco Central do Brasil.<br>Avenida Jorge Vieira, 257 - Centro - Monte Belo/MG – CEP 37115-000</p>
+      <p class="footer-address" style="margin-top:8px"><strong style="color:#0F766E">Atendimento:</strong> 0800 573 6600 · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="2d4c594843494440484359426d4c4a4441034e4240034f5f">[email protected]</a></p>
+      <div class="footer-links">
+        <a href="#" onclick="openModal('termos'); return false;">Termos de Uso</a><span>•</span>
+        <a href="#" onclick="openModal('privacidade'); return false;">Política de Privacidade</a><span>•</span>
+        <a href="#" onclick="openModal('contato'); return false;">Contato</a>
+      </div>
+    </div>
+    <div class="footer-badges">
+      <span><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>SSL Seguro</span>
+      <span><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>Dados protegidos</span>
+      <span><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>Autorizada pelo BACEN</span>
+    </div>
+    <small class="footer-copyright">© 2026 Ágil – Empréstimo pessoal rápido e sem burocracia</small>
+  </footer>
+
+  <div id="modal-termos" class="modal"><div class="modal-content"><div class="modal-header"><h2>Termos de Uso</h2><button class="modal-close" onclick="closeModal('termos')">×</button></div><div class="modal-body"><h3>1. Aceitação dos Termos</h3><p>Ao acessar e utilizar os serviços da Ágil, você concorda com estes Termos de Uso.</p><h3>2. Serviços Oferecidos</h3><p>A Ágil Empréstimo é uma instituição financeira digital que oferece serviços de empréstimo pessoal com aprovação rápida e processo 100% online.</p><h3>3. Elegibilidade</h3><ul><li>Ser maior de 18 anos</li><li>Possuir CPF válido</li><li>Ter conta bancária ativa em seu nome</li></ul></div></div></div>
+  <div id="modal-privacidade" class="modal"><div class="modal-content"><div class="modal-header"><h2>Política de Privacidade</h2><button class="modal-close" onclick="closeModal('privacidade')">×</button></div><div class="modal-body"><h3>1. Coleta de Dados</h3><p>A Ágil Empréstimo coleta dados pessoais, de contato, financeiros e de navegação.</p><h3>2. Seus Direitos (LGPD)</h3><ul><li>Acessar seus dados pessoais</li><li>Corrigir dados incompletos</li><li>Solicitar exclusão de dados</li></ul></div></div></div>
+  <div id="modal-contato" class="modal"><div class="modal-content"><div class="modal-header"><h2>Fale Conosco</h2><button class="modal-close" onclick="closeModal('contato')">×</button></div><div class="modal-body"><div class="contact-info"><div class="contact-item"><div class="contact-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="24" height="24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg></div><div><h4>Email</h4><p><a href="/cdn-cgi/l/email-protection#debfaabbb0bab7b3bbb0aab19ebfb9b7b2f0bdb1b3f0bcac"><span class="__cf_email__" data-cfemail="b8d9ccddd6dcd1d5ddd6ccd7f8d9dfd1d496dbd7d596daca">[email protected]</span></a></p></div></div><div class="contact-item"><div class="contact-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="24" height="24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg></div><div><h4>Telefone</h4><p>0800 573 6600</p></div></div></div><div class="contact-note"><p><strong>CNPJ:</strong> 36.947.229/0001-85</p><p><strong>Endereço:</strong> Avenida Jorge Vieira, 257 - Centro - Monte Belo/MG - CEP 37115-000</p><p>Instituição Financeira autorizada pelo Banco Central do Brasil.</p></div></div></div></div>
+
+  <script data-cfasync="false" src="js/email-decode.min.js"></script><script data-cfasync="false" src="js/email-decode.min.js"></script><script>
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', function() { header.classList.toggle('scrolled', window.scrollY > 50); });
+
+    /* ====== TESTIMONIALS — auto-scroll carousel infinito ====== */
+    (function(){
+      var TESTIMONIALS = [
+        { name:'Mariana Oliveira', loc:'Belo Horizonte, MG', date:'há 15 minutos',
+          text:'Consegui meu empréstimo em menos de 24 horas! O processo foi super simples e a taxa é a melhor que encontrei. Recomendo demais!' },
+        { name:'Carlos Eduardo Lima', loc:'Curitiba, PR', date:'há 2 horas',
+          text:'Já tentei em vários bancos e sempre tinha muita burocracia. Aqui foi diferente — tudo online, rápido e transparente. Aprovado em minutos.' },
+        { name:'Patrícia Souza', loc:'Recife, PE', date:'há 5 horas',
+          text:'Atendimento maravilhoso! Tirei todas as minhas dúvidas e o dinheiro caiu na conta no mesmo dia. Sem fiador e sem complicação.' },
+        { name:'Roberto Almeida', loc:'Porto Alegre, RS', date:'há 1 dia',
+          text:'Os 60 dias para começar a pagar fizeram toda diferença pra mim. Consegui me organizar e ainda peguei a melhor taxa do mercado.' },
+        { name:'Juliana Ferreira', loc:'Salvador, BA', date:'há 1 dia',
+          text:'Até desconfiei no início de tão fácil que foi. Mas é tudo verdade — Ágil mesmo. Já indiquei pra todo mundo da família.' },
+        { name:'Anderson Ribeiro', loc:'Goiânia, GO', date:'há 2 dias',
+          text:'Parcelei em 36x e ainda assim a parcela coube no meu orçamento. Atendimento humanizado, simulação clara e nada de letras miúdas.' },
+        { name:'Fernanda Costa', loc:'Fortaleza, CE', date:'há 3 dias',
+          text:'Sou autônoma e nunca achei que conseguiria empréstimo sem comprovar renda. A Ágil me surpreendeu — aprovação em 8 minutos!' },
+        { name:'Lucas Martins', loc:'Campinas, SP', date:'há 4 dias',
+          text:'Já fiz dois empréstimos com a Ágil. Da primeira vez fui com receio, hoje confio totalmente. Taxa justa e zero burocracia.' }
+      ];
+
+      var STAR_SVG = '<svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>';
+      var stars = STAR_SVG.repeat(5);
+      var clock = '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>';
+      var check = '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>';
+
+      function buildCard(t){
+        var initial = t.name.charAt(0).toUpperCase();
+        return (
+          '<div class="testimonial-card">' +
+            '<div class="testimonial-top">' +
+              '<div class="testimonial-stars">'+ stars +'</div>' +
+              '<span class="testimonial-date">'+ clock +' '+ t.date +'</span>' +
+            '</div>' +
+            '<p class="testimonial-text">"'+ t.text +'"</p>' +
+            '<div class="testimonial-author">' +
+              '<div class="author-avatar">'+ initial +'</div>' +
+              '<div class="author-info">' +
+                '<div class="author-name">'+ t.name +' <span class="verified-tick" title="Cliente verificado">'+ check +'</span></div>' +
+                '<div class="author-location">'+ t.loc +'</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      var track = document.getElementById('testimonialsTrack');
+      if(!track) return;
+      var html = TESTIMONIALS.map(buildCard).join('');
+      // Duplica o conjunto para criar loop sem corte
+      track.innerHTML = html + html;
+    })();
+
+    /* ====== CUSTOM SLIDER ====== */
+    (function() {
+      var sliderEl = document.getElementById('customSlider');
+      var thumbEl = document.getElementById('sliderThumb');
+      var progressEl = document.getElementById('sliderProgress');
+      var loanAmountDisplay = document.getElementById('loanAmount');
+      var installmentsDisplay = document.getElementById('installments');
+
+      if (!sliderEl || !thumbEl || !progressEl) {
+        console.error('Slider elements not found!');
+        return;
+      }
+
+      var SLIDER_MIN = 1000;
+      var SLIDER_MAX = 30000;
+      var SLIDER_STEP = 500;
+      var currentValue = 10000;
+      var isDragging = false;
+      // Ágil: até 36 parcelas, taxa de 1,99% a.m.
+      var INSTALLMENT_COUNT = 36;
+      var MONTHLY_RATE = 0.0199;
+
+      function formatCurrency(value) {
+        return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 0, maximumFractionDigits: 0 });
+      }
+
+      function calculateInstallment(principal, rate, months) {
+        return principal * (rate * Math.pow(1 + rate, months)) / (Math.pow(1 + rate, months) - 1);
+      }
+
+      function snapToStep(val) {
+        return Math.round(val / SLIDER_STEP) * SLIDER_STEP;
+      }
+
+      function clamp(val, min, max) {
+        return Math.max(min, Math.min(max, val));
+      }
+
+      function getValueFromPosition(clientX) {
+        var rect = sliderEl.getBoundingClientRect();
+        var percent = (clientX - rect.left) / rect.width;
+        var raw = SLIDER_MIN + percent * (SLIDER_MAX - SLIDER_MIN);
+        return snapToStep(clamp(raw, SLIDER_MIN, SLIDER_MAX));
+      }
+
+      function updateUI() {
+        var percent = ((currentValue - SLIDER_MIN) / (SLIDER_MAX - SLIDER_MIN)) * 100;
+        progressEl.style.width = percent + '%';
+        thumbEl.style.left = percent + '%';
+        loanAmountDisplay.textContent = formatCurrency(currentValue);
+        var installment = calculateInstallment(currentValue, MONTHLY_RATE, INSTALLMENT_COUNT);
+        installmentsDisplay.textContent = INSTALLMENT_COUNT + 'x ' + formatCurrency(Math.round(installment));
+      }
+
+      function startDrag(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        isDragging = true;
+        thumbEl.classList.add('active');
+      }
+
+      function onMove(clientX) {
+        if (!isDragging) return;
+        currentValue = getValueFromPosition(clientX);
+        updateUI();
+      }
+
+      function stopDrag() {
+        if (isDragging) {
+          isDragging = false;
+          thumbEl.classList.remove('active');
+        }
+      }
+
+      function clickTrack(clientX) {
+        isDragging = true;
+        thumbEl.classList.add('active');
+        currentValue = getValueFromPosition(clientX);
+        updateUI();
+      }
+
+      // MOUSE
+      thumbEl.addEventListener('mousedown', startDrag);
+      document.addEventListener('mousemove', function(e) {
+        if (!isDragging) return;
+        e.preventDefault();
+        onMove(e.clientX);
+      });
+      document.addEventListener('mouseup', stopDrag);
+      sliderEl.addEventListener('mousedown', function(e) {
+        if (e.target === thumbEl || thumbEl.contains(e.target)) return;
+        e.preventDefault();
+        clickTrack(e.clientX);
+      });
+
+      // TOUCH
+      thumbEl.addEventListener('touchstart', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        isDragging = true;
+        thumbEl.classList.add('active');
+      }, { passive: false });
+
+      sliderEl.addEventListener('touchstart', function(e) {
+        if (e.target === thumbEl || thumbEl.contains(e.target)) return;
+        e.preventDefault();
+        e.stopPropagation();
+        var touch = e.touches[0];
+        clickTrack(touch.clientX);
+      }, { passive: false });
+
+      document.addEventListener('touchmove', function(e) {
+        if (!isDragging) return;
+        e.preventDefault();
+        var touch = e.touches[0];
+        onMove(touch.clientX);
+      }, { passive: false });
+
+      document.addEventListener('touchend', stopDrag);
+      document.addEventListener('touchcancel', stopDrag);
+
+      // INIT
+      updateUI();
+      console.log('Slider initialized OK');
+    })();
+    function openModal(modalType) { document.getElementById('modal-' + modalType).classList.add('active'); document.body.style.overflow = 'hidden'; }
+    function closeModal(modalType) { document.getElementById('modal-' + modalType).classList.remove('active'); document.body.style.overflow = ''; }
+  </script>
+
+
+</body></html>

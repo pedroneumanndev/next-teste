@@ -1,0 +1,114 @@
+/* sim-tracking.js — tracking central do funil SIM
+   carregado em todas as páginas via <script src="/js/sim-tracking.js"></script> */
+(function () {
+  // ====== Configuração TikTok ======
+  // Pixel ID (público, pode ficar no client)
+  var TIKTOK_PIXEL_ID = 'D7NP0FRC77UDOFSG842G';
+  // Test Event Code — anexado em cada evento. Deixe '' em produção pra parar de aparecer
+  // como evento de teste no Events Manager.
+  var TIKTOK_TEST_EVENT_CODE = 'TEST31272';
+
+  // ====== TikTok Pixel ======
+  !function (w, d, t) {
+    w.TiktokAnalyticsObject = t;
+    var ttq = w[t] = w[t] || [];
+    ttq.methods = ["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"];
+    ttq.setAndDefer = function (t, e) { t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))); }; };
+    for (var i = 0; i < ttq.methods.length; i++) ttq.setAndDefer(ttq, ttq.methods[i]);
+    ttq.instance = function (t) { for (var e = ttq._i[t] || [], n = 0; n < ttq.methods.length; n++) ttq.setAndDefer(e, ttq.methods[n]); return e; };
+    ttq.load = function (e, n) {
+      var r = "https://analytics.tiktok.com/i18n/pixel/events.js";
+      ttq._i = ttq._i || {}; ttq._i[e] = []; ttq._i[e]._u = r;
+      ttq._t = ttq._t || {}; ttq._t[e] = +new Date;
+      ttq._o = ttq._o || {}; ttq._o[e] = n || {};
+      var s = document.createElement("script"); s.type = "text/javascript"; s.async = !0; s.src = r + "?sdkid=" + e + "&lib=" + t;
+      var first = document.getElementsByTagName("script")[0]; first.parentNode.insertBefore(s, first);
+    };
+    ttq.load(TIKTOK_PIXEL_ID, TIKTOK_TEST_EVENT_CODE ? { test_event_code: TIKTOK_TEST_EVENT_CODE } : undefined);
+    ttq.page();
+  }(window, document, 'ttq');
+
+  // ====== Persistência de UTMs ======
+  try {
+    var UTM_KEYS = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
+    var qp = new URLSearchParams(window.location.search);
+    UTM_KEYS.forEach(function (k) { var v = qp.get(k); if (v) localStorage.setItem(k, v); });
+  } catch (e) {}
+
+  // ====== SHA-256 sob demanda (TikTok identify exige hash client-side) ======
+  function loadSha256() {
+    return new Promise(function (resolve, reject) {
+      if (window.sha256) return resolve(window.sha256);
+      var s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/js-sha256/src/sha256.min.js';
+      s.onload = function () { resolve(window.sha256); };
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+
+  // ====== Helper público window.simTrack ======
+  function funnelStepFromPath() {
+    var p = (location.pathname || '').replace(/\/+/g, '/');
+    if (/\/9\.html\//.test(p)) return 'step_09_taxa';
+    if (/\/conta\.html\//.test(p)) return 'step_08_conta';
+    if (/\/configurando-conta\.html\//.test(p)) return 'step_07_setup';
+    if (/\/8\.html\//.test(p)) return 'step_06_contato';
+    if (/\/7\.html\//.test(p)) return 'step_05_oferta';
+    if (/\/6\.html\//.test(p)) return 'step_04_chave_pix';
+    if (/\/5\.html\//.test(p)) return 'step_03_renda';
+    if (/\/4\.html\//.test(p)) return 'step_02_simulador';
+    if (/\/3\.html\//.test(p)) return 'step_01_dados';
+    if (/\/2\.html\//.test(p)) return 'step_00_cpf';
+    if (/\/upsells\/(\d+)/.test(p)) return 'upsell_' + RegExp.$1;
+    if (/\/obrigado/.test(p)) return 'obrigado';
+    return 'home';
+  }
+
+  window.simTrack = {
+    event: function (name, opts) {
+      opts = opts || {};
+      var step = funnelStepFromPath();
+      var payload = {
+        contents: [{
+          content_id: opts.content_id || step,
+          content_type: opts.content_type || 'product',
+          content_name: opts.content_name || (document.title || step)
+        }],
+        value: opts.value != null ? opts.value : 0,
+        currency: opts.currency || 'BRL'
+      };
+      if (opts.search_string) payload.search_string = opts.search_string;
+      var trackOpts = TIKTOK_TEST_EVENT_CODE
+        ? { event_id: TIKTOK_TEST_EVENT_CODE + '-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) }
+        : undefined;
+      try { window.ttq && window.ttq.track && window.ttq.track(name, payload, trackOpts); } catch (e) {}
+    },
+    identifyFromStorage: function () {
+      try {
+        var email = (localStorage.getItem('email') || '').toLowerCase().trim();
+        var phone = (localStorage.getItem('telephone') || localStorage.getItem('telefone') || '').replace(/\D/g, '');
+        var cpf   = (localStorage.getItem('cpf') || '').replace(/\D/g, '');
+        if (!email && !phone && !cpf) return Promise.resolve(false);
+        return loadSha256().then(function (sha) {
+          var data = {};
+          if (email) data.email = sha(email);
+          if (phone) data.phone_number = sha(phone);
+          if (cpf)   data.external_id  = sha(cpf);
+          try { window.ttq && window.ttq.identify && window.ttq.identify(data); } catch (e) {}
+          return true;
+        });
+      } catch (e) { return Promise.resolve(false); }
+    }
+  };
+
+  // ====== ViewContent automático em toda página ======
+  function ready(fn) {
+    if (document.readyState !== 'loading') fn();
+    else document.addEventListener('DOMContentLoaded', fn);
+  }
+  ready(function () {
+    window.simTrack.identifyFromStorage().catch(function () {});
+    window.simTrack.event('ViewContent');
+  });
+})();
